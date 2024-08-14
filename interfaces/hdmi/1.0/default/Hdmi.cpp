@@ -70,11 +70,13 @@ char kV4l2DevicePath[kMaxDevicePathLen];
 int mMipiHdmi = 0;
 
 sp<V4L2DeviceEvent> mV4l2Event;
-char* getMipiID(){
+std::string getMipiID(){
+    std::string  mpiId;
     char value[PROPERTY_VALUE_MAX]={0};
     property_get("persist.vendor.camera.mipi", value, "");
     ALOGD("%s %s",__FUNCTION__,value);
-    return value;
+    mpiId = value;
+    return mpiId;
 }
 int findMipiHdmi()
 {
@@ -373,13 +375,15 @@ Return<void> Hdmi::removeAudioListener(const ::android::sp<::rockchip::hardware:
     return Void();
 }
 Return<void> Hdmi::onAudioChange(const ::rockchip::hardware::hdmi::V1_0::HdmiAudioStatus& status) {
-    ALOGD("@%s",__FUNCTION__);
     std::unique_lock<std::mutex> lk(mLockAudio);
-    char* mipiid = getMipiID();
-    if (mAudioCb.get()!=nullptr && ( strstr(status.deviceId.c_str(),mDeviceId.c_str())
-        || (strlen(mipiid) > 0 && (status.deviceId.c_str(),mipiid))))
+    std::string deviceId = status.deviceId.c_str();
+    std::string mipiId = getMipiID();
+    std::string hdmirxId = mDeviceId.c_str();
+    ALOGD("@%s,deviceId:%s status:%d mipiId:%s hdmirxId:%s",__FUNCTION__,deviceId.c_str(),status.status,mipiId.c_str(),hdmirxId.c_str());
+
+    if (mAudioCb.get()!=nullptr && (( deviceId == hdmirxId)
+        || (deviceId == mipiId)))
     {
-        ALOGD("@%s,cameraId:%s status:%lu",__FUNCTION__,status.deviceId.c_str(),status.status);
         if (status.status)
         {
             mAudioCb->onConnect(status.deviceId);
