@@ -23,6 +23,10 @@ using ::android::sp;
 #define CLEAR(x) memset (&(x), 0, sizeof (x))
 #define CLEAR_N(x, n) memset (&(x), 0, sizeof(x) * n)
 
+#define V4L2_CID_USER_RK_BASE (V4L2_CID_USER_BASE + 0x1080)
+#define RK_HDMIRX_V4L2_EVENT_AUDIOINFO (V4L2_EVENT_PRIVATE_START + 2)
+#define RK_V4L2_CID_AUDIO_PRESENT (V4L2_CID_USER_RK_BASE + 0x101)
+
 using V4L2EventCallBack =
     add_pointer<void(void* sender,int event_type,struct v4l2_event *event)>::type;
 //typedef void (*V4L2EventCallBack)(int width, int height,int isHdmiIn);

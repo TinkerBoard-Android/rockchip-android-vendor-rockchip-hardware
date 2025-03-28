@@ -36,11 +36,12 @@ struct Hdmi : public V1_0::IHdmi , public hidl_death_recipient{
     Return<void> setFrameDecorator(const sp<::rockchip::hardware::hdmi::V1_0::IFrameWarpper>& frameWarpper) override;
     Return<void> decoratorFrame(const ::rockchip::hardware::hdmi::V1_0::FrameInfo& frameInfo, decoratorFrame_cb _hidl_cb) override;
 
+    static void AudioChange(int appstate, int kernelstate);
     static V4L2EventCallBack eventCallback(void* sender,int event_type,struct v4l2_event *event);
 
      void serviceDied(uint64_t /*cookie*/,
                      const android::wp<::android::hidl::base::V1_0::IBase>& /*who*/) override;
-
+    static int get_HdmiAudioPresent();
 };
 
  extern "C" V1_0::IHdmi* HIDL_FETCH_IHdmi(const char* name);

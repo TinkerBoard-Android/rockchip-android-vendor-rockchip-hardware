@@ -30,6 +30,7 @@ using android::hardware::graphics::mapper::V4_0::IMapper;
 #define RKMODULE_GET_HDMI_MODE       \
         _IOR('V', BASE_VIDIOC_PRIVATE + 34, __u32)
 
+#define LOG_NDEBUG 0
 
 namespace rockchip::hardware::hdmi::implementation {
 
@@ -68,6 +69,10 @@ const int kDevicePrefixLen = sizeof(kDevicePath) + kPrefixLen + 1;
 
 char kV4l2DevicePath[kMaxDevicePathLen];
 int mMipiHdmi = 0;
+
+static int  mAppConnected = 0;      /* 1: connected 0: disconnected */
+static  hidl_string mConnectedDeviceId;
+static int  mKernelAudioStatus = 0; /* 1: audio on 0: audio off */
 
 sp<V4L2DeviceEvent> mV4l2Event;
 std::string getMipiID(){
@@ -184,7 +189,6 @@ const static IMapper::MetadataType ArmMetadataType_PLANE_FDS
 {
 	GRALLOC_ARM_METADATA_TYPE_NAME,
 	// static_cast<int64_t>(aidl::arm::graphics::ArmMetadataType::PLANE_FDS)
-    1   // 就是上面的 'PLANE_FDS'
 };
 int GetHandleFd(buffer_handle_t buffer) {
     int fd = -1;
@@ -384,12 +388,9 @@ Return<void> Hdmi::onAudioChange(const ::rockchip::hardware::hdmi::V1_0::HdmiAud
     if (mAudioCb.get()!=nullptr && (( deviceId == hdmirxId)
         || (deviceId == mipiId)))
     {
-        if (status.status)
-        {
-            mAudioCb->onConnect(status.deviceId);
-        }else{
-            mAudioCb->onDisconnect(status.deviceId);
-        }
+        mConnectedDeviceId = status.deviceId;
+        mAppConnected = !!status.status;
+        AudioChange(mAppConnected, mKernelAudioStatus);
     }
     lk.unlock();
     return Void();
@@ -399,6 +400,7 @@ Return<void> Hdmi::getHdmiDeviceId(getHdmiDeviceId_cb _hidl_cb) {
     _hidl_cb(mDeviceId);
     return Void();
 }
+
 Return<void> Hdmi::getMipiStatus(Hdmi::getMipiStatus_cb _hidl_cb){
     ALOGD("@%s",__FUNCTION__);
     V1_0::HdmiStatus status;
@@ -540,6 +542,10 @@ V4L2EventCallBack Hdmi::eventCallback(void* sender,int event_type,struct v4l2_ev
                 }
             }
         }
+    } else if (event_type == RK_HDMIRX_V4L2_EVENT_AUDIOINFO) {
+        ALOGD("%s do RK_HDMIRX_V4L2_EVENT_AUDIOINFO", __FUNCTION__);
+        mKernelAudioStatus = !!get_HdmiAudioPresent();
+        AudioChange(mAppConnected, mKernelAudioStatus);
     }
     lk.unlock();
     return 0;
@@ -662,6 +668,36 @@ Return<void> Hdmi::decoratorFrame(const ::rockchip::hardware::hdmi::V1_0::FrameI
     lk.unlock();
     return Void();
 }
+
+
+void Hdmi::AudioChange(int appstate, int kernelstate)
+{
+    ALOGD("AudioChange appstate=%d kernelstate=%d", appstate, kernelstate);
+    if (appstate && kernelstate) {
+        ALOGD("AudioChange audio on");
+        mAudioCb->onConnect(mConnectedDeviceId);
+    } else {
+        ALOGD("AudioChange audio off");
+        mAudioCb->onDisconnect(mConnectedDeviceId);
+    }
+}
+
+int Hdmi::get_HdmiAudioPresent()
+{
+    struct v4l2_control control;
+    int present = 0;
+    memset(&control, 0, sizeof(struct v4l2_control));
+    control.id = RK_V4L2_CID_AUDIO_PRESENT;
+    int err = ioctl(mMipiHdmi, VIDIOC_G_CTRL, &control);
+    if (err < 0) {
+        ALOGE("get_HdmiAudioPresent failed ,%d(%s)", errno, strerror(errno));
+        return 0;
+    }
+    present = control.value;
+    ALOGD("get_HdmiAudioPresent : %d.", present);
+    return present;
+}
+
 void Hdmi::serviceDied(uint64_t cookie,
                      const android::wp<::android::hidl::base::V1_0::IBase>&  who){
     ALOGD("%s cookie:%d",__FUNCTION__,cookie);
