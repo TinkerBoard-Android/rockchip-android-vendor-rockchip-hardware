@@ -1,0 +1,33 @@
+cc_library_static {
+    name: "librockit_sonic_frameworks_core",
+    vendor: true,
+    srcs: [
+        "rc_mpu_list.c",
+        "rc_mpu.c",
+        "rc_entry_core.c",
+    ],
+
+    include_dirs: [
+	"vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/core/include",
+    ],
+
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}

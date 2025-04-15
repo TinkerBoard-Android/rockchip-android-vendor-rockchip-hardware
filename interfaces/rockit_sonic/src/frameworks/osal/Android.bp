@@ -1,0 +1,40 @@
+cc_library_static {
+    name: "librockit_sonic_frameworks_osal",
+    vendor: true,
+    srcs: [
+        "android/rc_ard_env.c",
+        "android/rc_ard_spinlock.c",
+        "android/rc_atomic.c",
+        "android/rc_mutex.c",
+        "android/rc_rcu.c",
+        "android/rc_thread.c",
+        "android/rc_time.c",
+        "android/rc_sem.c",
+        "rc_log.c",
+        "rc_malloc.c",
+    ],
+
+    include_dirs: [
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/android",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+    ],
+	
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}

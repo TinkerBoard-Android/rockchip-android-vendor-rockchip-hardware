@@ -1,0 +1,36 @@
+cc_library_static {
+    name: "librockit_sonic_mpu_common",
+    vendor: true,
+    srcs: [
+        "rc_samplefmt.c",
+        "rc_audio.c",
+    ],
+
+    include_dirs: [
+        "external/tinyalsa/include/tinyalsa",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/android",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+		"vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/common/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/include",
+    ],
+	
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libtinyalsa",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}

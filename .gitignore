@@ -18,3 +18,4 @@ interfaces/*
 !interfaces/update-makefiles.sh
 !interfaces/hdmi
 !interfaces/vtunnel
+!interfaces/rockit_sonic

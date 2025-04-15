@@ -1,0 +1,44 @@
+cc_library_static {
+    name: "librockit_sonic_mpu",
+	vendor: true,
+	srcs: [
+        "rc_mpu_af.c",
+        "rc_mpu_ai.c",
+        "rc_mpu_ao.c",
+    ],
+
+    include_dirs: [
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/core/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/android",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/include",
+    ],
+
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+    ],
+
+    static_libs: [
+        "librockit_sonic_frameworks_base",
+        "librockit_sonic_frameworks_osal",
+        "librockit_sonic_frameworks_core",
+        "librockit_sonic_mpu_af",
+        "librockit_sonic_mpu_ai",
+        "librockit_sonic_mpu_ao",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}

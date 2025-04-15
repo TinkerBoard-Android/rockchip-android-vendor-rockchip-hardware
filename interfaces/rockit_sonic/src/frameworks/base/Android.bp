@@ -1,0 +1,40 @@
+cc_library_static {
+    name: "librockit_sonic_frameworks_base",
+	vendor: true,
+	srcs: [
+	    "rc_object.c",
+        "rc_memory.c",
+		"rc_queue.c",
+        "rc_buffer.c",
+        "rc_audio_frame.c",
+		"rc_allocator_malloc.c",
+		"rc_allocator.c",
+		"rc_safequeue.c",
+		"rc_buffer_helper.c",
+		"rc_buffer_pool.c",
+    ],
+
+    include_dirs: [
+		"vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+		"vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/android",
+		"vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+    ],
+
+	export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}

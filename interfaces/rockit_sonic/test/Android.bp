@@ -1,0 +1,22 @@
+cc_binary {
+    name: "karaok_test",
+    srcs: ["karaok_test.c"],
+    cflags: ["-Wno-error",
+             "-O0"],
+    include_dirs: [
+        "external/tinyalsa/include",
+        "system/core/libutils/include",
+        "system/media/audio_utils/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/include/app",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/app/karaok",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+    ],
+    shared_libs: [
+        "liblog",
+        "libc",
+        "libcutils",
+        "librockit_sonic",
+    ],
+    proprietary: true,
+    compile_multilib: "32",
+}

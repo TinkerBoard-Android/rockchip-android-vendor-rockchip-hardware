@@ -1,0 +1,30 @@
+{
+    "files.associations": {
+        "rk_comm_karaok.h": "c",
+        "rc_malloc.h": "c",
+        "rc_audio_frame.h": "c",
+        "rk_karaok_strm.h": "c",
+        "rk_karaok.h": "c",
+        "rc_rkaudio_howling.h": "c",
+        "rc_eqdrc_param_event.h": "c",
+        "rc_log.h": "c",
+        "rc_errno.h": "c",
+        "rkstudio_common.h": "c",
+        "rc_rkstudio_impl.h": "c",
+        "rc_mpu.h": "c",
+        "rk_studio_server.h": "c",
+        "rkaudio_rhythm_interface.h": "c",
+        "rc_rhythm_wrapper.h": "c",
+        "rc_queue.h": "c",
+        "rc_thread.h": "c",
+        "rc_mutex.h": "c",
+        "rc_comm_audio.h": "c",
+        "rc_buffer_pool.h": "c",
+        "rc_af_cmd.h": "c",
+        "rc_rhythm_detect.h": "c",
+        "rc_mpu_list.h": "c",
+        "rc_comm_af.h": "c",
+        "rc_safequeue.h": "c",
+        "rc_mpu_af.h": "c"
+    }
+}

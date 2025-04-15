@@ -1,0 +1,49 @@
+cc_library_shared {
+    name: "librockit_sonic",
+    vendor: true,
+    srcs: [
+        "app/karaok/rk_karaok.c",
+        "app/karaok/rk_karaok_strm.c",
+        "app/karaok/rk_studio_server.c",
+        "rc_entry.c",
+    ],
+    include_dirs: [
+        "system/media/audio/include",
+        "system/media/audio_utils/include",
+        "system/core/libsystem/include",
+        "external/tinyalsa/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/include/app",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/common/include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libaudioutils",
+        "libspeexresampler",
+        "libtinyalsa",
+        "libprocessgroup",
+    ],
+
+    static_libs: [
+        "librockit_sonic_frameworks_base",
+        "librockit_sonic_frameworks_osal",
+        "librockit_sonic_frameworks_core",
+        "librockit_sonic_frameworks",
+        "librockit_sonic_mpu_common",
+        "librockit_sonic_mpu_af",
+        "librockit_sonic_mpu_ai",
+        "librockit_sonic_mpu_ao",
+        "librockit_sonic_mpu",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+        "-O0",
+    ],
+}

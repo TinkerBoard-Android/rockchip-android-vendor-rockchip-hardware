@@ -1,0 +1,62 @@
+cc_library_static {
+    name: "librockit_sonic_mpu_af",
+    vendor: true,
+    srcs: [
+        "vocal_separate/rc_vocal_separate.c",
+        "vocal_separate/rc_mpu_vocal_sperate.c",
+        "resample/android/rc_speex_resample.c",
+        "resample/android/rc_format_convt.c",
+        "resample/android/rc_channel_convt.c",
+        "resample/rc_mpu_resample.c",
+        "mixer/rc_mpu_mixer.c",
+        "howling/rc_mpu_howling.c",
+        "howling/rc_rkaudio_howling.c",
+        "micref/rc_mpu_micref.c",
+        "eqdrc/rc_mpu_eqdrc.c",
+        "eqdrc/rc_rkaudio_eqdrc.c",
+        "eqdrc/rc_eqdrc_param_event.c",
+        "rkstudio/rc_mpu_rkstudio.c",
+        "rkstudio/rc_rkstudio_impl.c",
+        "rkstudio/rc_rkstudio_wrapper.c",
+        "rhythm_detect/rc_rhythm_wrapper.c",
+        "rhythm_detect/rc_mpu_rhythm_detect.c",
+        "rhythm_detect/rc_rhythm_detect.c"
+    ],
+
+    include_dirs: [
+        "system/media/audio/include",
+        "system/media/audio_utils/include",
+        "external/tinyalsa/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/core/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/base/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/android",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/frameworks/osal/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/common/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/af/include",
+        "vendor/rockchip/hardware/interfaces/rockit_sonic/src/mpu/af/resample/android",
+    ],
+
+    export_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libspeexresampler",
+    ],
+
+    static_libs: [
+        "librockit_sonic_frameworks",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-undefined-bool-conversion",
+        "-DCONFIG_OS_ANDROID",
+    ],
+}
