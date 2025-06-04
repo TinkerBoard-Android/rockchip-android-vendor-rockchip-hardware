@@ -187,7 +187,7 @@ android::status_t static decodeArmPlaneFds(const  hidl_vec<uint8_t>& input, std:
 #define GRALLOC_ARM_METADATA_TYPE_NAME "arm.graphics.ArmMetadataType"
 const static IMapper::MetadataType ArmMetadataType_PLANE_FDS
 {
-	GRALLOC_ARM_METADATA_TYPE_NAME,
+	GRALLOC_ARM_METADATA_TYPE_NAME,1
 	// static_cast<int64_t>(aidl::arm::graphics::ArmMetadataType::PLANE_FDS)
 };
 int GetHandleFd(buffer_handle_t buffer) {
@@ -319,7 +319,6 @@ int rga_scale_crop_dstfd(
     src.fd = 0;
     dst.handle = dst_handle;
     dst.fd = 0;
-    dst.core = 0x03;
     ret = rkRga.RkRgaBlit(&src, &dst, NULL);
     if (ret) {
         ALOGE("%s:rga blit failed %s", __FUNCTION__, imStrError((IM_STATUS)ret));
