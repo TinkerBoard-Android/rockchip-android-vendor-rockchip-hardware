@@ -399,7 +399,12 @@ Return<void> Hdmi::getHdmiDeviceId(getHdmiDeviceId_cb _hidl_cb) {
     _hidl_cb(mDeviceId);
     return Void();
 }
-
+Return<void> Hdmi::getMipiHdmiDeviceId(getMipiHdmiDeviceId_cb _hidl_cb) {
+    std::string mipiId = getMipiID();
+    ALOGD("@%s,mipiId:%s",__FUNCTION__,mipiId.c_str());
+    _hidl_cb(hidl_string(mipiId));
+    return Void();
+}
 Return<void> Hdmi::getMipiStatus(Hdmi::getMipiStatus_cb _hidl_cb){
     ALOGD("@%s",__FUNCTION__);
     V1_0::HdmiStatus status;

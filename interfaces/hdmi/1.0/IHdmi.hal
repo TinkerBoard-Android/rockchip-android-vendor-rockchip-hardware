@@ -11,6 +11,8 @@ interface IHdmi
 
 	getHdmiDeviceId() generates (string deviceId);
 
+	getMipiHdmiDeviceId() generates (string deviceId);
+
 	getMipiStatus() generates (HdmiStatus status);
 
 	getHdmiRxStatus() generates (HdmiStatus status);
