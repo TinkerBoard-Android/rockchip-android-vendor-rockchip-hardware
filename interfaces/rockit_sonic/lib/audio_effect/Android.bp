@@ -1,0 +1,116 @@
+/*
+cc_prebuilt_library_shared {
+    name: "librkaudio_common",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkaudio_common.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkaudio_common.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+*/
+
+cc_prebuilt_library_shared {
+    name: "librkaudio_effect_howling",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkaudio_effect_howling.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkaudio_effect_howling.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librkaudio_effect_vocal",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkaudio_effect_vocal.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkaudio_effect_vocal.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librkaudio_nn",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkaudio_nn.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkaudio_nn.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librkaudio_rhythm_effect",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkaudio_rhythm_effect.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkaudio_rhythm_effect.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "config_howling",
+    src: "etc/config_howling.json",
+    sub_dir: "",
+    filename: "config_howling.json",
+    vendor: true,
+    owner: "vendor",
+    installable: true,
+}
+
+prebuilt_etc {
+    name: "config_rhythm_player",
+    src: "etc/config_rhythm_player.json",
+    sub_dir: "",
+    filename: "config_rhythm_player.json",
+    vendor: true,
+    owner: "vendor",
+    installable: true,
+}
+
+prebuilt_etc {
+    name: "rk3308_vocal_separation_v2_add_dataset",
+    src: "etc/rk3308_vocal_separation_v2_add_dataset.bin",
+    sub_dir: "",
+    filename: "rk3308_vocal_separation_v2_add_dataset.bin",
+    vendor: true,
+    owner: "vendor",
+    installable: true,
+}

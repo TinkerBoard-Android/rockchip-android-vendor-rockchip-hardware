@@ -1,0 +1,43 @@
+cc_prebuilt_library_shared {
+    name: "librkstudio",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkstudio.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkstudio.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "librkstudio_tuning",
+    compile_multilib: "both",
+
+    multilib: {
+      lib32: {
+         srcs: ["arm/librkstudio_tuning.so"],
+      },
+      lib64: {
+         srcs: ["arm64/librkstudio_tuning.so"],
+      },
+    },
+
+    check_elf_files: false,
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "android_karaoke_v0.1",
+    src: "etc/android_karaoke_v0.1.bin",
+    sub_dir: "",
+    filename: "android_karaoke_v0.1.bin",
+    vendor: true,
+    owner: "vendor",
+    installable: true,
+}
