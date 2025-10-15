@@ -12,7 +12,7 @@
 # Rockchip directory (for rockchip modules)
 #
 interfaces/*
-
+modules/*
 !interfaces/Android.bp
 !interfaces/current.txt
 !interfaces/update-makefiles.sh
